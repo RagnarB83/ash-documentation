@@ -427,7 +427,7 @@ This could be utilized to make a more accurate guess of the whole system.
 ORCA_JSON 
 ################################################################################
 
-Since ORCA 6.0, ORCA-JSON feature has become more powerful, allowing for extracting MOs and all integrals from an ORCA GBW-file.
+Since ORCA 6.0, the ORCA-JSON feature has become more powerful, allowing for extracting MOs and all integrals from an ORCA GBW-file.
 ASH features a few functions for conveniently creating or reading ORCA-JSON files.
 
 .. code-block:: python
@@ -456,8 +456,6 @@ ASH features a few functions for conveniently creating or reading ORCA-JSON file
 
   #Reverse JSON to GBW
   def create_GBW_from_json_file(jsonfile, orcadir=None):
-
-.. warning::  Do note that if the GBW-file contains a ROHF wavefunction then this will most likely not work due to the lack of ORCA-JSON handling for ROHF.
 
 ################################################################################
 Example: grabbing integrals and MOs
@@ -508,20 +506,21 @@ Examples:
   # Create MRCC-style FCIDUMP-file (fort.55) from ORCA GBW-file
   create_ORCA_FCIDUMP("orca.gbw", header_format="MRCC", int_threshold=1e-16, scf_type="RHF", mult=1)
 
-.. warning::  Do note that if the GBW-file contains a ROHF wavefunction then this will most likely not work due to the lack of ORCA-JSON handling for ROHF.
-
 .. warning:: If a UHF/UKS WF is found, then this is currently not handled. However, the convert_UHF_to_ROHF keyword can be set to True to make a naive conversion of UHF/UKS to ROHF.
   
 
 ################################################################################
-Creating natural-orbitals from a correlated WF density as a Molden-file
+Creating natural-orbitals from any ORCA density
 ################################################################################
 
-It is possible to use the JSON-interface together with some ASH functionality to conveniently get correlated WF densities
-as Molden-files.
+It is possible to use the JSON-interface together with some ASH functionality to conveniently get natural
+orbitals of any ORCA-calculated density: including correlated WF densities (from e.g. MDCI or AutoCI modules).
+The natural orbitals can be made available as Molden files or even ORCA gbw files
 The example below shows how we can grab a correlated WFN-density (here a FIC-MRCC density) from a previous ORCA-job,
 diagonalize the densitry matrix to get natural orbitals and then write the natural orbitals to a Molden-file.
 This Molden-file can then conveniently be read by Multwfn for example.
+
+Note that the the basename.densities and basename.densitiesinfo files have to be present in addition to the basename.gbw file.
 
 .. code-block:: python
 
@@ -547,10 +546,54 @@ This Molden-file can then conveniently be read by Multwfn for example.
 
   #Diagonalize density matrix
   natorb, natocc = diagonalize_DM_AO(DM_AO, S)
-  # Create Molden-file. Note: probably not compatible with Chemcraft, but will work with Multiwfn
+
+  # Create Molden-file. Note: Molden file probably not compatible with Chemcraft, but will work with Multiwfn
   make_molden_file(fragment, AO_basis, natorb, MO_energies=None, MO_occs=natocc, AO_order=AO_order,
       label="ASH_orbs", spherical_MOs=True)
 
+A new feature in ASH even allows automatic creation of ORCA GBW files from those natural orbitals: *get_ORCA_natorbsfile_from_density* .
+
+.. code-block:: python
+
+  def get_ORCA_natorbsfile_from_density(gbwfile, densityname="mdcip", spindensityname="mdcir", result_file="ORCA_ASH", ORCA_version="7.0.0",
+                                        change_from_UHF_to_ROHF=True, label="nat"):
+
+This is highly convenient if ORCA has calculated a correlated density e.g. via the powerful AutoCI module
+but does not offer a convenient way of exporting the natural orbitals of that density:
+
+.. code-block:: text
+
+  ! AUTOCI-CCSD def2-SVP KeepDens
+  %autoci
+  density unrelaxed
+  end
+  * xyz 0 1
+  C 0 0 0
+  O 0 0 1
+  *
+
+In this case we can use *get_ORCA_natorbsfile_from_density* to grab the density matrix from the ORCA-files,
+diagonalize to get natural orbitals and get a new GBW-file of those natural orbitals. 
+The GBW-file can then be used to create Cube-files of NOs via orca_plot or used as input for another ORCA calculation.
+
+.. code-block:: python
+
+  from ash import *
+
+  # Example: grab the autocipur density (unrelaxed) from a RHF AutoCI-CCSD calculation
+  get_ORCA_natorbsfile_from_density("RHF-CCSD-autoci.gbw", densityname="autocipur", label="RHFnat")
+  # returns a ORCA_ASH_mod_RHFnat.gbw file
+
+  # Example: grab the autocipur density (unrelaxed) from a UHF AutoCI-CCSD calculation
+  get_ORCA_natorbsfile_from_density("UHF-CCSD-autoci.gbw", densityname="autocipur",
+        spindensityname="autocirur", change_from_UHF_to_ROHF=False, label="UHFnat")
+  # returns a ORCA_ASH_mod_UHFnat.gbw file
+
+  # Example: grab the autocipur density (unrelaxed) from a UHF AutoCI-CCSD calculation
+  # Also convert into a single-MOset GBW-file (ROHF-style)
+  get_ORCA_natorbsfile_from_density("UHF-CCSD-autoci.gbw", densityname="autocipur",
+        spindensityname="autocirur", change_from_UHF_to_ROHF=True, label="ROHFnat")
+  # returns a ORCA_ASH_mod_ROHFnat.gbw file
 
 ################################################################################
 Workflow to automate ORCA-orbital creation

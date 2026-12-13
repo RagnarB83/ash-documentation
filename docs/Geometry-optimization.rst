@@ -240,7 +240,7 @@ Numerical Gradient Optimizations
 
 For some complicated quantum chemical methods as well as some hybrid methods, no analytical gradient might be available, 
 typically preventing convenient geometry optimizations. However, a numerical gradient can in these cases be defined.
-While a numerical gradient can sometimes be requested in programs like ORCA, ASH also allows calculation of the numerical gradient
+While a numerical gradient can sometimes be requested in QM programs (e.g ORCA), ASH  allows calculation of the numerical gradient
 for any level of theory.
 
 In ASH a numerical-gradient can be requested by wrapping the Theory object by the *NumGradclass*.
@@ -252,8 +252,15 @@ In ASH a numerical-gradient can be requested by wrapping the Theory object by th
       def __init__(self, theory, npoint=2, displacement=0.00264589,  runmode="serial", numcores=1, printlevel=2):
 
 Once a NumGradclass object has been defined, one can use it to e.g. perform geometry optimizations or any other job-type where gradients are needed (MD, surface scan etc.).
-Be aware of course that numerical gradients are by definition more noisy than analytical ones and require considerable effort. 
+Be aware of course that numerical gradients are by definition more noisy than analytical ones and require considerable effort (many energy calculations needed per step). 
 MD using numerical gradients is unlikely to work well due to noise.
+
+The numerical gradient can be computed with either a 1-, 2- or 4-point formula (*npoint* keyword, default value is 2).
+The 4-point formula is considerably more accurate than the default 2-point formula but requires of course  more effort.
+
+NumGradclass does support changing the *runmode* from "serial" (each displacement done sequentially) to "parallel" (multiple displacements simultaneously).
+*runmode*="parallel" requires providing *numcores* with the the number of CPU cores and this then allows parallel calculations to be carried out using the 
+Python multiprocessing strategy  (see **Job_parallel**x in :doc:`parallelization`).
 
 The example below requests a numerical-gradient geometry optimization using a ORCA-DFT level (just as an example, the analytical gradient is of course preferable here):
 
