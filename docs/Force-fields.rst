@@ -1,12 +1,73 @@
 Force Fields in ASH
 ======================================
 
-ASH uses the OpenMM library for almost all forcefield functionality.
-OpenMM can use many different forcefields and can even read in forcefields in older Amber and CHARMM file formats.
-For setting up a new system it is usually recommended, however, to define the forcefields via the XML format
+ASH supports a few different way of performing forcefield (FF) or molecular mechanics (MM) calculations.
+ASH primarily uses the OpenMM library for forcefield functionality but also partially supports forcefields built directly
+into certain programs (such as SURFF in ORCA, UFF in Turbomole and GFN-FF in xTB).
+
+The OpenMM library can use many different forcefields and can even read in forcefields in older Amber and CHARMM file formats.
+For setting up a new system it is nowadays usually recommended, however, to define the forcefields via the XML format
 as this allows the most flexibility.
 
-This page lists the various options for how to go about selecting, creating or defining forcefield using XML-files.
+This page lists the various options for how to go about selecting, creating or defining OpenMM forcefields using XML-files.
+And also how to use SURFF (within ORCA) and GFN-FF (within xTB). 
+
+################################################################################################
+SURFF Forcefield in ASH via ORCA
+################################################################################################
+
+The very interesting general forcefield approach, `SURFF <https://chemrxiv.org/doi/full/10.26434/chemrxiv.15013545/v1>`_ , 
+that became available in ORCA 7, can be used directly within ASH by simply defining an ORCA inputline containing the keyword "SURFF" .
+
+.. code-block:: python
+
+  from ash import *
+  frag = Fragment(databasefile="h2o")
+  theory = ORCATheory(orcasimpleinput="! SURFF")
+
+  # Run an MD job for 10 ps using SURFF
+  MolecularDynamics(theory=theory, fragment=frag, simulation_time=10)
+
+SURFF ORCATheory object in ASH are compatible with hybrid theories such as ONIOMTheory and WrapTheory, see :doc:`module_Hybrid_Theory`.
+QMMMTheory with electrostatic embedding will be supported soon.
+
+################################################################################################
+GFN-FF in xTB
+################################################################################################
+
+The general forcefield approach, `GFN-FF <https://onlinelibrary.wiley.com/doi/full/10.1002/anie.202004239>`_ , 
+is available as part of the `xTB program <https://xtb-docs.readthedocs.io/en/latest/gfnff.html>`_ . 
+
+It can be used in ASH by choosing "GFN-FF" as xtbmethod in xTBTheory.
+
+.. code-block:: python
+
+  from ash import *
+  frag = Fragment(databasefile="h2o")
+  theory = xTBTheory(xtbmethod="GFN-FF")
+
+  # Run an MD job for 10 ps using GFN-FF
+  MolecularDynamics(theory=theory, fragment=frag, simulation_time=10)
+
+SURFF ORCATheory object in ASH are compatibly with hybrid theories such as ONIOMTheory and WrapTheory, see :doc:`module_Hybrid_Theory`
+QMMMTheory with electrostatic embedding will be supported soon.
+
+################################################################################
+UFF in Turbomole
+################################################################################
+
+Turbomole has a UFF (Universal Force Field) implementation that the ASH interface supports.
+Simply define the *uff=True* keyword in TurbomoleTheory without specifying anything else and it can be used for some basic UFF jobs.
+
+.. code-block:: python
+
+  from ash import *
+  frag = Fragment(databasefile="h2o")
+  theory = TurbomoleTheory(uff=True)
+
+  # Run an MD job for 10 ps using GFN-FF
+  MolecularDynamics(theory=theory, fragment=frag, simulation_time=10)
+
 
 ################################################################################################
 Creating an OpenMMTheory object from XML-files

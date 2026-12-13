@@ -57,7 +57,7 @@ ASH features an interface to the tblite library that is recommended in general, 
    * - ``method``
      - string
      - 'GFN1'
-     - The xTB Hamiltonian to use. Options: 'GFN2-xTB', 'GFN1-xTB', 'GFN0-xTB', 'GFN-FF'
+     - The xTB Hamiltonian to use. Options: 'GFN2-xTB', 'GFN1-xTB', 'GFN0-xTB',
    * - ``spinpol``
      - Boolean
      - False
