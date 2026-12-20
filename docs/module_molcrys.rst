@@ -506,13 +506,13 @@ Script below shows an example electrostatically embedded NMR calculation using O
     #ORCAlines: If same theory as used in molcrys, then orcasimpleinput and orcablocks can be commented out/deleted.
     numcores=12
     orcasimpleinput="! PBE0 def2-SVP def2/J tightscf NMR"
-    orcablocks="
+    orcablocks="""
     %scf maxiter 200 end
     %eprnmr
     Nuclei = all B { shift }
     Nuclei = all C { shift }
     end
-    "
+    """
     ORCAQMpart = ORCATheory(orcasimpleinput=orcasimpleinput, orcablocks=orcablocks)
     MMpart = NonBondedTheory(charges = Cluster.atomcharges, atomtypes=Cluster.atomtypes, forcefield=Cluster_FF, LJcombrule='geometric')
     QMMM_object = QMMMTheory(fragment=Cluster, qm_theory=ORCAQMpart, mm_theory=MMpart,

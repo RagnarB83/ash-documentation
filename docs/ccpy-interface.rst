@@ -333,7 +333,7 @@ The method name simply needs to be provided to the ccpyTheory object as well as 
 
   from ash import *
 
-  frag = Fragment(databasefile="h2o.xyz"))
+  frag = Fragment(databasefile="h2o.xyz")
 
   #Reference WF via pySCF
   pyscfobj = PySCFTheory(scf_type="RHF", basis="def2-SVP", symmetry="C1")
@@ -349,7 +349,7 @@ Example using ORCA as reference:
 
   from ash import *
 
-  frag = Fragment(databasefile="h2o.xyz"))
+  frag = Fragment(databasefile="h2o.xyz")
 
   #Reference WF via ORCA SCF
   orcatheory = ORCATheory(orcasimpleinput="! RHF def2-SVP")
@@ -381,7 +381,7 @@ CR-CC(2,3) has often been found to be more reliable than CCSD(T) for electronica
 
   from ash import *
 
-  frag = Fragment(databasefile="h2o.xyz"))
+  frag = Fragment(databasefile="h2o.xyz")
 
   pyscfobj = PySCFTheory(scf_type="RHF", basis="def2-SVP", symmetry="C1")
   theory = ccpyTheory(method="CRCC23", pyscftheoryobject=pyscfobj, frozencore=True, 
@@ -419,7 +419,7 @@ where the active space will necessarily require redefinition for each species.
 
   from ash import *
 
-  frag = Fragment(databasefile="h2o.xyz"))
+  frag = Fragment(databasefile="h2o.xyz")
 
   pyscfobj = PySCFTheory(scf_type="RHF", basis="def2-SVP", symmetry="C1")
   theory = ccpyTheory(method="CCT3", pyscftheoryobject=pyscfobj,  frozencore=True, 
@@ -453,7 +453,7 @@ Future versions of ASH will hopefully include an automatic way of generating the
 
   from ash import *
 
-  frag = Fragment(databasefile="h2o.xyz"))
+  frag = Fragment(databasefile="h2o.xyz")
 
   pyscfobj = PySCFTheory(scf_type="RHF", basis="def2-SVP", symmetry="C1")
   theory = ccpyTheory(method="cipsi-cc(p;q)", pyscftheoryobject=pyscfobj,  frozencore=True, 
@@ -479,7 +479,7 @@ This results in an almost fully automated black-box method, requiring only a wel
 
   from ash import *
 
-  frag = Fragment(databasefile="h2o.xyz"))
+  frag = Fragment(databasefile="h2o.xyz")
 
   pyscfobj = PySCFTheory(scf_type="RHF", basis="def2-SVP", symmetry="C1")
   theory = ccpyTheory(method="cipsi-cc(p;q)", percentages=[0.0, 0.5, 1.0], pyscftheoryobject=pyscfobj,  frozencore=True, 
@@ -515,7 +515,7 @@ The results may be sensitive to the quality of the guess.
 
   from ash import *
 
-  frag = Fragment(databasefile="h2o.xyz"))
+  frag = Fragment(databasefile="h2o.xyz")
 
   pyscfobj = PySCFTheory(scf_type="RHF", basis="cc-pVTZ", symmetry="C1")
   theory = ccpyTheory(pyscftheoryobject=pyscfobj, frozencore=True, cc_tol=1e-10, numcores=1,

@@ -103,9 +103,9 @@ Examples
 
     #Multi-line inputstring to define the main Gaussian options
     #No geometry-input, job-keywords (opt, freq etc.) or parallelization options should be provided here (handled by ASH)
-    input_string=""""
+    input_string="""
     # b3lyp cc-pVDZ scf=tight int=ultrafine
-    """"
+    """
 
     gaussian_object = GaussianTheory(gauss_executable='g09', gaussianinput=input_string, numcores=numcores)
 
