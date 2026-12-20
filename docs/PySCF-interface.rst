@@ -384,7 +384,7 @@ The PySCFTheory class includes several methods that can also be called on their 
 
   def cleanup(self):
 
-  def print_orbital_en_and_occ(self,mo_energies=None, mo_occ=None):
+  def print_orbital_en_and_occ(self,mo_energies=None, mo_occupations=None):
 
   def write_orbitals_to_Moldenfile(self,mol, mo_coeffs, occupations, mo_energies=None, label="orbs"):
 

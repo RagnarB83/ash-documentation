@@ -39,7 +39,7 @@ The run_benchmark function needs at minimum the set keyword argument and either 
 
 .. code-block:: python
 
-    def run_benchmark(set=None, theory=None, orcadir=None, numcores=None, reuseorbs=False, corrections=None)
+    def run_benchmark(set=None, theory=None, numcores=None, reuseorbs=False, corrections=None)
 
 - set: Name of benchmark test set.
 - theory: ASH Theory object

@@ -519,10 +519,10 @@ Using a collection of XYZ-files:
         result = Singlepoint(theory=ORCAcalc, fragment=mol, charge=-1, mult=1)
         print("Energy of file {} : {} Eh".format(basefile, result.energy))
         locfile=basefile.split('.')[0]+'_calc.loc'
-        os.rename('orca-input.loc', locfile)
+        os.rename('orca.loc', locfile)
         #Call ORCA_plot and create Cube file for specific MO in locfile: here alpha-MOs 13 and 17
-        run_orca_plot(orcadir, locfile, 'mo', gridvalue=30, mo_operator=0, mo_number=13)
-        run_orca_plot(orcadir, locfile, 'mo', gridvalue=30, mo_operator=0, mo_number=17)
+        run_orca_plot(locfile, 'mo', gridvalue=30, mo_operator=0, mo_number=13)
+        run_orca_plot(locfile, 'mo', gridvalue=30, mo_operator=0, mo_number=17)
 
         ORCAcalc.cleanup()
         print("")
@@ -554,10 +554,10 @@ Using a multi-XYZ file containing multiple sets of geometries (could be a NEB pa
         result = Singlepoint(theory=ORCAcalc, fragment=frag, charge=-1, mult=1)
         print("Energy of frag {} : {} Eh".format(index, result.energy))
         locfile='frag{}_calc.loc'.format(index)
-        os.rename('orca-input.loc', locfile)
+        os.rename('orca.loc', locfile)
         #Call ORCA_plot and create Cube file for specific MO in locfile: here alpha-MOs 13 and 17
-        run_orca_plot(orcadir, locfile, 'mo', gridvalue=30, mo_operator=0, mo_number=13)
-        run_orca_plot(orcadir, locfile, 'mo', gridvalue=30, mo_operator=0, mo_number=17)
+        run_orca_plot(locfile, 'mo', gridvalue=30, mo_operator=0, mo_number=13)
+        run_orca_plot(locfile, 'mo', gridvalue=30, mo_operator=0, mo_number=17)
 
         ORCAcalc.cleanup()
 

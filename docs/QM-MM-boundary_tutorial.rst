@@ -113,7 +113,7 @@ We can first try to define the QM-region to only include the Fe atom (no. 755) a
     qmatoms=[96,136,567,607,755]
     #Note: unusualboundary=True keyword is ne
     qmmm = QMMMTheory(qm_theory=orca, mm_theory=omm, fragment=fragment, qm_charge=-1, qm_mult=6,
-            qmatoms=qmatoms, unusual_boundary=True)
+            qmatoms=qmatoms, unusualboundary=True)
 
 
 
