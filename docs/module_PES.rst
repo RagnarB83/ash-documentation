@@ -80,23 +80,17 @@ The PhotoElectron function takes the following keyword arguments:
 - initialorbitalfiles : list of filename-strings (for reading in orbital guesses, default : None)
 - Densities: String-option ('SCF', 'All', 'None'). For calculating SCF densities, SCF+TDDFT densities or none.
 - densgridvalue : integer (gridpoints for densities, default: 100)
-- CAS : Boolean (True/False), (CASSCF-PES option, default: False)
 - CAS_Initial : list of active space numbers (electrons,orbitals), (e.g. [3,2] for 3-el/2orb active space, default : None)
 - CAS_Final : list of active space numbers (electrons,orbitals), (e.g. [3,2] for 3-el/2orb active space, default : None)
-- CASCI : Boolean(True/False), (whether to skip CASSCF-orbital optimization for Ionized states, default: False)
+- CASCI_Final : Boolean(True/False), (whether to skip CASSCF-orbital optimization for Ionized states, default: False)
 
-- MRCI : Boolean (True/False), (MRCI-PES option, default: False)
-- MRCI_Initial : list of active space numbers (electrons,orbitals), (e.g. [3,2] for 3-el/2orb active space, default : None)
-- MRCI_Final : list of active space numbers (electrons,orbitals), (e.g. [3,2] for 3-el/2orb active space, default : None)
 - MRCI_CASCI_Final: Boolean (True/False), (whether to do CAS-CI for ionized states instead of CASSCF, default: True)
 - tprintwfvalue : Float (threshold for determinant printing, default: 1e-6)
 
-- EOM:  Boolean (True/False), (IP-EOM-CCSD-PES option, default: False)
-
 By default a TDDFT-TDA approach is used and a functional keyword should then be provided, a basis set and any other SCF-related settings.
-For a CASSCF PES, use CAS=True, for MRCI PES, use MRCI=True and set the respective additional arguments (CAS_Initial,CAS_Final  or MRCI_Initial/MRCI_Final).
+For a CASSCF PES, use method="CASSCF", for a MRCI PES, use method="MRCI", and in both cases define the active spaces with CAS_Initial and CAS_Final.
 Also provide a basis set in the ORCA object.
-For IP-EOM-CCSD, use EOM=True and provide a basis set keyword in the ORCA object.
+For IP-EOM-CCSD, use method="EOM" and provide a basis set keyword in the ORCA object.
 
 The output of the function are lists of IPs, Dyson-norms. MO energies are also printed.
 
@@ -155,13 +149,13 @@ ASH will handle the CASSCF calculations. The active space additionally needs to 
     #Calling PhotoElectron to get IPs, dysonnorms
     IPs, dysonnorms = PhotoElectron(method="CASSCF", theory=ORCAcalc, fragment=mncl2, Initialstate_charge=0, Initialstate_mult=6,
                               Ionizedstate_charge=1, Ionizedstate_mult=[5,7], numionstates=[11,6],
-                              CAS=True, CAS_Initial=(17,11), CAS_Final = (16,11),
+                              CAS_Initial=(17,11), CAS_Final = (16,11),
                                 path_wfoverlap="/home/bjornsson/sharc-master/bin/wfoverlap.x" )
 
 **MRCI example**
 
 For MRCI the method keyword should be set to "MRCI" and an ORCATheory object should be provided that defines basis set at the very least. 
-ASH will handle the MRCI calculations. The active space needs to be defined via the MRCI_Initial and MRCI_Final keywords (but not in the ORCATheory object).
+ASH will handle the MRCI calculations. The active space needs to be defined via the CAS_Initial and CAS_Final keywords (but not in the ORCATheory object).
 
 .. code-block:: python
 
@@ -173,7 +167,7 @@ ASH will handle the MRCI calculations. The active space needs to be defined via 
     #Calling PhotoElectron to get IPs, dysonnorms
     IPs, dysonnorms = PhotoElectron(method="MRCI", theory=ORCAcalc, fragment=mncl2, Initialstate_charge=0, Initialstate_mult=6,
                               Ionizedstate_charge=1, Ionizedstate_mult=[5,7], numionstates=[11,6],
-                              MRCI=True, MRCI_Initial=(17,11), MRCI_Final = (16,11),
+                              CAS_Initial=(17,11), CAS_Final = (16,11),
                                 path_wfoverlap="/home/bjornsson/sharc-master/bin/wfoverlap.x" )
 
 **IP-EOM-CCSD example**
@@ -190,7 +184,7 @@ ASH will handle the IP-EOM-CCSD calculations. Dyson norms are approximate here, 
 
     #Calling PhotoElectron to get IPs, dysonnorms
     IPs, dysonnorms = PhotoElectron(method="EOM", theory=ORCAcalc, fragment=mncl2, Initialstate_charge=0, Initialstate_mult=6,
-                              Ionizedstate_charge=1, Ionizedstate_mult=[5,7], numionstates=[11,6], EOM=True)
+                              Ionizedstate_charge=1, Ionizedstate_mult=[5,7], numionstates=[11,6])
 
 ######################################################
 Plot spectrum
@@ -412,7 +406,7 @@ Warning: Dysonnorms are approximate as they are simply the dominant coefficient 
 
     #Calling PhotoElectron to get IPs, dysonnorms and MO-spectrum
     IPs, dysonnorms = PhotoElectron(method="EOM", theory=ORCAcalc, fragment=molecule, Initialstate_charge=-1, Initialstate_mult=6,
-                          Ionizedstate_charge=0, Ionizedstate_mult=[5,7], numionstates=30, EOM=True, numcores=numcores,
+                          Ionizedstate_charge=0, Ionizedstate_mult=[5,7], numionstates=30, numcores=numcores,
                             path_wfoverlap="/home/bjornsson/sharc-master/bin/wfoverlap.x" )
 
     #Plotting spectrum with approximate Dysonnorm-intensities as well as MO-spectrum.
@@ -423,7 +417,7 @@ Warning: Dysonnorms are approximate as they are simply the dominant coefficient 
 
 **CASSCF**
 
-For CASSCF one neads to provide the CAS, CAS_Initial and CAS_Final keywords.
+For CASSCF one neads to provide the CAS_Initial and CAS_Final keywords.
 It is possible to provide a %casscf block in the ORCA-object-blocks in order to modify the default.
 Below we use the ICE-CI CASSCF variant and we switch from the default convergers to DIIS in order to preserve the chosen active space.
 
@@ -452,7 +446,7 @@ Below we use the ICE-CI CASSCF variant and we switch from the default convergers
     #Calling PhotoElectron to get IPs, dysonnorms and MO-spectrum
     IPs, dysonnorms = PhotoElectron(method="CASSCF", theory=ORCAcalc, fragment=molecule, Initialstate_charge=-1, Initialstate_mult=6,
                           Ionizedstate_charge=0, Ionizedstate_mult=[5,7], numionstates=[11,6], numcores=numcores,
-                            CAS=True, CAS_Initial=(17,11), CAS_Final = (16,11),
+                            CAS_Initial=(17,11), CAS_Final = (16,11),
                             path_wfoverlap="/home/bjornsson/sharc-master/bin/wfoverlap.x" )
 
     #Plotting spectrum with approximate Dysonnorm-intensities as well as MO-spectrum.
@@ -463,7 +457,7 @@ Below we use the ICE-CI CASSCF variant and we switch from the default convergers
 
 **MRCI**
 
-For MRCI one neads to provide the MRCI, MRCI_Initial and MRCI_Final keywords.
+For MRCI one neads to provide the CAS_Initial and CAS_Final keywords.
 It is possible to provide a %casscf block in the ORCA-object-blocks in order to control the default settings of the CASSCF-orbital optimization
 performed for the initial state.
 Below we switch from the default convergers to DIIS in order to preserve the chosen active space.
@@ -488,7 +482,7 @@ Below we switch from the default convergers to DIIS in order to preserve the cho
     #Calling PhotoElectron to get IPs, dysonnorms and MO-spectrum
     IPs, dysonnorms = PhotoElectron(method="MRCI", theory=ORCAcalc, fragment=molecule, Initialstate_charge=-1, Initialstate_mult=6,
                           Ionizedstate_charge=0, Ionizedstate_mult=[5,7], numionstates=[11,6], numcores=numcores,
-                            MRCI=True, MRCI_Initial=(17,11), MRCI_Final = (16,11),
+                            CAS_Initial=(17,11), CAS_Final = (16,11),
                             path_wfoverlap="/home/bjornsson/sharc-master/bin/wfoverlap.x" )
 
     #Plotting spectrum with approximate Dysonnorm-intensities as well as MO-spectrum.
