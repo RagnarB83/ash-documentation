@@ -156,7 +156,7 @@ while **thermochemprotocol_single** is used for a single fragment (**thermochemp
 
 .. code-block:: python
 
-    def thermochemprotocol_single(fragment=None, Opt_theory=None, SP_theory=None, orcadir=None, numcores=None, memory=5000,
+    def thermochemprotocol_single(fragment=None, Opt_theory=None, SP_theory=None, numcores=None, memory=5000,
                        analyticHessian=True, temp=298.15, pressure=1.0):
 
 

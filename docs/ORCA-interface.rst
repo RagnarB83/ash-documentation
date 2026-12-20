@@ -446,7 +446,7 @@ ASH features a few functions for conveniently creating or reading ORCA-JSON file
 
   #Read ORCA BSON (JSON-like binary format) file
   #Returns a dictionary with all information
-  def read_ORCA_bson_file(file):
+  def read_ORCA_bson_file(bsonfile):
 
   #Get densities from data dictionary (from read_ORCA_json_file)
   def get_densities_from_ORCA_json(data):
@@ -502,9 +502,9 @@ Examples:
 
   # Create standard FCIDUMP file from ORCA GBW-file
   create_ORCA_FCIDUMP("orca.gbw", header_format="FCIDUMP", filename="FCIDUMP_ORCA",
-                        int_threshold=1e-16, scf_type="RHF", mult=1)
+                        int_threshold=1e-16, mult=1)
   # Create MRCC-style FCIDUMP-file (fort.55) from ORCA GBW-file
-  create_ORCA_FCIDUMP("orca.gbw", header_format="MRCC", int_threshold=1e-16, scf_type="RHF", mult=1)
+  create_ORCA_FCIDUMP("orca.gbw", header_format="MRCC", int_threshold=1e-16, mult=1)
 
 .. warning:: If a UHF/UKS WF is found, then this is currently not handled. However, the convert_UHF_to_ROHF keyword can be set to True to make a naive conversion of UHF/UKS to ROHF.
   
@@ -631,7 +631,7 @@ To use most these functions, the module has to be loaded first:
 
 .. code-block:: python
 
-  from ash.interfaces.interface_ORCA.py import *
+  from ash.interfaces.interface_ORCA import *
 
 
 Functions for grabbing information from ORCA outputfiles:

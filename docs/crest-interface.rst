@@ -12,7 +12,7 @@ new_call_crest  (general CREST interface, allowing any ASHTheory to be used)
 .. code-block:: python
 
     def new_call_crest(fragment=None, theory=None, crestdir=None, runtype="imtd-gc", 
-                    energywindow=6.0, rthr=None, ethr=None, bthr=None,
+                    ewin=6.0, rthr=None, ethr=None, bthr=None,
                     shake=None, tstep=None, dump=None,length_ps=None,temp=None, hmass=None,
                     kpush=None, alpha=None, cvtype=None, dump_ps=None,
                     numcores=1, charge=None, mult=None, 
@@ -285,7 +285,7 @@ at various levels of theory.
 
     #Call confsampler_protocol
     confsampler_protocol(fragment=frag, crestdir=crestdir, xtbmethod='GFN2-xTB', MLtheory=ML_B3LYP,
-                             HLtheory=HL_CC, orcadir=orcadir, numcores=numcores)
+                             HLtheory=HL_CC, numcores=numcores)
 
 Final result table of calculated conformers at 3 different theory levels:
 
