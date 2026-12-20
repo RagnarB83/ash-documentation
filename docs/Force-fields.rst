@@ -274,7 +274,7 @@ write_nonbonded_FF_for_ligand
 .. code-block:: python
 
   def write_nonbonded_FF_for_ligand(fragment=None, charge=None, mult=None, coulomb14scale=1.0, lj14scale=1.0, 
-    ff_type="CHARMM", charge_model="CM5", theory=None, LJ_model="UFF", resname="LIG", numcores=1):
+    ff_type="AMBER", charge_model="CM5", theory=None, LJ_model="UFF", resname="LIG", numcores=1):
 
 
 ASH features a function (**write_nonbonded_FF_for_ligand**) that allows one to quickly create an OpenMM-style XML forcefield file for any ligand/molecule
@@ -300,7 +300,7 @@ The Lennard-Jones parameters can either come from UFF (very crude: element-speci
     orcatheory=ORCATheory(orcasimpleinput="!r2scan ZORA ZORA-def2-TZVP tightscf CPCM", numcores=8)
 
     write_nonbonded_FF_for_ligand(fragment=frag, resname="MCMtest", charge=0, mult=1,
-        coulomb14scale=1.0, lj14scale=1.0, charge_model="CM5_ORCA", theory=orcatheory, LJ_model="UFF", ff_type="CHARMM")
+        charge_model="CM5_ORCA", theory=orcatheory, LJ_model="UFF", ff_type="CHARMM")
 
 
 **Options:**
@@ -308,7 +308,7 @@ The Lennard-Jones parameters can either come from UFF (very crude: element-speci
 - charge_model: Options are 'CM5', 'xTB', 'DDEC3', 'DDEC6'
 - LJ_model: Options are 'UFF', 'DDEC3', 'DDEC6'
 - The ff_type keyword (options: 'CHARMM', 'AMBER', 'None'), writes the forcefield file so that it is compatible with the CHARMM, Amber biomolecular forcefields. Choose 'None' if not needed.
-- coulomb14scale and lj14scale parameters can be changed, depending on what other forcefield this ligand-forcefield will be combined with  (OpenMM requires compatibility)
+- The coulomb14scale and lj14scale parameters are set by ff_type: 0.8333 and 0.5 for 'AMBER' (the default), 1.0 and 1.0 for 'CHARMM' and 'None'. They must match the other forcefield that this ligand-forcefield will be combined with (OpenMM requires compatibility)
 
 **NOTES**
 

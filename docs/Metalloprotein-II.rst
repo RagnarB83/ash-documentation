@@ -379,11 +379,11 @@ ASH features a convenient way of automatically creating a valid XML-file with ap
         brokensym=True, HSmult=11, atomstoflip=[0])
 
     write_nonbonded_FF_for_ligand(fragment=frag, theory=orcatheory, resname="test",
-        coulomb14scale=1.0, lj14scale=1.0, charmm=True, charge_model="CM5_ORCA", LJ_model="UFF")
+        ff_type="CHARMM", charge_model="CM5_ORCA", LJ_model="UFF")
 
 Here we read the inorganic residue coordinates from an XYZ-file into an ASH fragment, define an appropriate level of theory, and then call the ASH function
-**write_nonbonded_FF_for_ligand** giving the fragment and theory objects as input. We choose the coulomb14scale and lj14scale parameters to be consistent with the
-CHARMM forcefield (1.0) and tell the function to create an XML-file in CHARMM forcefield format (separate <NonbondedForce and <LennardJonesForce blocks in the XML-file).
+**write_nonbonded_FF_for_ligand** giving the fragment and theory objects as input. We choose ff_type="CHARMM", which sets the
+coulomb14scale and lj14scale parameters to be consistent with the CHARMM forcefield (1.0) and creates an XML-file in CHARMM forcefield format (separate <NonbondedForce and <LennardJonesForce blocks in the XML-file).
 Finally we tell the function to derive CM5 atomic charges (scaled Hirshfeld charges) and to use element-specific UFF Lennard-Jones parameters for the atoms of the residue.
 This will create a file, here called test.xml that contains a forcefield definition for the residue that could be used instead of the dummy file previously used.
 
