@@ -43,14 +43,15 @@ See also :doc:`mtd_tutorial` for working examples on how to perform metadynamics
 
 .. code-block:: python
 
-  def OpenMM_metadynamics(fragment=None, theory=None, timestep=0.004, simulation_steps=None, simulation_time=None,
+  def OpenMM_metadynamics(fragment=None, theory=None, timestep=0.001, simulation_steps=None, simulation_time=None,
                 traj_frequency=1000, temperature=300, integrator='LangevinMiddleIntegrator',
                 barostat=None, pressure=1, trajectory_file_option='DCD', trajfilename='trajectory',
                 coupling_frequency=1, charge=None, mult=None, platform='CPU',
                 anderson_thermostat=False, restraints=None, 
                 enforcePeriodicBox=True, dummyatomrestraint=False, center_on_atoms=None, solute_indices=None,
-                datafilename=None, dummy_MM=False, add_center_force=False,
-                center_force_atoms=None, centerforce_constant=1.0, barostat_frequency=25, specialbox=False,
+                datafilename=None, dummy_MM=False, add_centerforce=False,
+                centerforce_atoms=None, centerforce_distance=10.0, centerforce_constant=1.0, centerforce_center=None,
+                barostat_frequency=25,
                 CV1_atoms=None, CV2_atoms=None, CV1_type=None, CV2_type=None, biasfactor=6, 
                 height=1, flatbottom_restraint_CV1=None, flatbottom_restraint_CV2=None,
                 CV1_biaswidth=0.5, CV2_biaswidth=0.5, CV1_range=None, CV2_range=None,
@@ -263,7 +264,7 @@ This means that in principle some other enhanced sampling (not just metadynamics
                 enforcePeriodicBox=True, dummyatomrestraint=False, center_on_atoms=None, solute_indices=None,
                 datafilename=None, dummy_MM=False, add_centerforce=False,
                 centerforce_atoms=None, centerforce_distance=10.0, centerforce_constant=1.0, centerforce_center=None,
-                barostat_frequency=25, specialbox=False,
+                barostat_frequency=25,
                 plumed_input_string=None, printlevel=2, numcores=1):
 
 The *plumed_input_string* variable should define a multiline-string, this will be written to disk as a *plumedinput.in* file and the information is passed to the Plumed library.
@@ -556,7 +557,7 @@ to use the **plumed_MTD_analyze** function to analyze the results and plot the d
 
 .. code-block:: python
 
-  def plumed_MTD_analyze(plumed_ash_object=None, path_to_plumed=None, Plot_To_Screen=False, CV1_type=None, CV2_type=None, temperature=None,
+  def plumed_MTD_analyze(path_to_plumed=None, Plot_To_Screen=False, CV1_type=None, CV2_type=None, temperature=None,
                   CV1_indices=None, CV2_indices=None):
 
 
@@ -568,10 +569,6 @@ to use the **plumed_MTD_analyze** function to analyze the results and plot the d
      - Type
      - Default value
      - Details
-   * - ``plumed_ash_object``
-     - plumed_ASH
-     - None
-     - An object of class plumed_ASH.
    * - ``path_to_plumed``
      - string
      - None
