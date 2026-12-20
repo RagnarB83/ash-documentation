@@ -242,7 +242,7 @@ prior to performing DFT-based geometry optimizations for the
     # Or run DFT geometry optimizations of each ML-located CREST conformer
     energies_dict={}
     for i,conf in enumerate(list_conformers):
-        print(f"Running conformer {i} of {len(list_conformers})")
+        print(f"Running conformer {i} of {len(list_conformers)}")
         optresult = Optimizer(theory=dfttheory, fragment=conf)
         os.rename("Fragment-optimized.xyz", f"conformer_{i}.xyz")
         # put in dict
