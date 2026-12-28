@@ -622,6 +622,89 @@ Example on how to get CCSD natural orbitals from an unrelaxed CCSD density:
   # Returns name of the MO-file (here called CCSD_orca.mdci.nat)
 
 ################################################################################
+Automating minimal CAS calculations of mononuclear TM complexes
+################################################################################
+
+Converging CASSCF wavefunctions is generally tricky, often requiring some know-how and TM compounds can be especially difficult.
+ORCA nowadays features a highly competent CASSCF converger, the AVAS guess for selecting active space and various options for freezing active spaces etc.
+Yet, active space selection is rarely completely black-box, even for the simple goal of converging a minimal active space
+for a mononuclear transition metal complex.
+
+ASH features a simple workflow (**ORCA_TM_AUTOCAS** function) that has a reasonable success rate for automatically converging d-orbital only active spaces.
+It combines a high-spin small-basis DFT-QRO calculation, the AVAS guess, ab initio ligand-field theory (AILFT) calculation and basis set projection to
+reliably converge a d-orbital only CASSCF. It can also automatically perform NEVPT2 and g-tensor calculations (based on QD-PT2 formalism) on top.
+Because it is automatic it can be used to run calculations on many different geometries.
+
+
+.. code-block:: python
+
+  def ORCA_TM_AUTOCAS(fragment=None, delectrons=None, charge=None, finalmult=None, HSmult=None,
+                      initbasis="def2-SVP", finalbasis="def2-TZVP", extrakeywords=None, NEVPT2=True,
+                      gtensor=True, functional="BP86", numcores=1, label="")
+
+*How it works*
+
+1. In an initial step, a high-spin DFT-QRO calculation with a small basis set (*initbasis* chosen to be e.g. MINIX, SVP) is performed. 
+Quasi-restricted orbitals (QROs) are convenient here to convert unrestricted DFT orbitals to a single set of ROHF-like orbitals.
+A high-spin multiplicity calculation is used as this populates all d-orbitals during the DFT-SCF creating better starting orbitals for the CASSCF.
+The high-spin multiplicity is automatically guessed based on the d-electron number (*delectrons* keyword) but can optionally be modified via the *HSmult* keyword.
+
+2. In the second step the QRO orbitals are automatically read into a small-basis CASSCF calculation. 
+The AVAS guess is activated which selects the d-orbitals directly from the DFT-QROs.
+All possible spin multiplicities and d-electron states are then automatically selected by ASH in a state-averaged CASSCF calculation.
+By selecting all possible ligand-field states for all spin multiplicities, the chance of CASSCF convergence is increased substantially.
+Upon convergence, ASH also purifies the active space d-orbitals  (*actorbs dorbs* ORCA option) and checks whether the converged solution 
+features 5 d-orbitals. If this step fails (e.g. one orbital is not a d-orbital), then ASH will redo the calculation using last set of orbitals but repeating the AVAS guess.
+
+3. In a final step, another state-averaged CASSCF calculation (same states) is performed but in the desired basis set (*finalbasis* keyword).
+By reading in the converged orbitals from step 2, a basis set projection only has to be performed which usually works well to preserve the 
+active space. In this step, NEVPT2 can also be activated (*NEVPT2* keyword, True by default) which performs a NEVPT2 calculation on top of every state.
+A g-tensor calculation (*gtensor* keyword) based on the quasi-degenerate perturbation theory formalism in ORCA.
+
+Upon completion, ORCA inputfiles and outputfiles as well as orbital files (GBW files) are available that can be used for follow-up calculations.
+
+**ORCA_TM_AUTOCAS** also prints the 1-electron ligand-field states using both CASSCF (and NEVPT2 if selected) and will even plot the ligand-field diagrams via matplotlib (if installed).
+The g-tensors are also printed in the output.
+
+
+.. image:: figures/diagram_svp_nevpt2.png
+   :align: center
+   :width: 300
+
+
+
+One advantage of the ASH workflow lies in the ability to automate e.g. AILFT or g-tensor calculations for many TM complex geometries.
+This can be accomplished by a simple for-loop script like below.
+
+.. code-block:: python
+
+  from ash import *
+
+  numcores=1
+  charge=1
+  mult=2
+  # XYZ structures
+  xyzdir="/Users/rb269145/CALCDIR/Fe_CO_3_PH3_2/xyzfiles"
+  fragments = read_xyzfiles(xyzdir,readchargemult=False, label_from_filename=True)
+
+  for frag in fragments:
+      label=frag.label.replace(".xyz","")
+      print("-"*70)
+      print("Running fragment:", frag.label)
+      print("-"*70)
+      #
+      ORCA_TM_AUTOCAS(fragment=frag, delectrons=7, charge=charge, finalmult=mult,
+                      initbasis="MINIX",finalbasis="def2-SVP", extrakeywords="CPCM(CH2Cl2)",
+                      functional="BP86", numcores=numcores, NEVPT2=True, gtensor=True, label=label)
+      # Keeping output and GBW file
+      os.rename("cas2.out", f"cas2_{label}.out")
+      os.rename("cas2.gbw", f"cas2_{label}.gbw")
+      # Renaming png
+      os.rename("AILFT_CASSCF.png", f"AILFT_CASSCF_{label}.png")
+      os.rename("AILFT_NEVPT2.png", f"AILFT_NEVPT2_{label}.png")
+
+
+################################################################################
 Useful ORCA functions
 ################################################################################
 
@@ -774,10 +857,8 @@ Functions for other ORCA functionality:
 
 
 ################################################################################
-Useful ORCA workflows
+Other ORCA workflows
 ################################################################################
-
-Examples of useful ways to automate various ORCA calculations.
 
 
 **Plot ORCA-calculated spectra (using orca_mapspc) and normalize**
