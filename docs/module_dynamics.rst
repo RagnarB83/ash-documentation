@@ -29,14 +29,15 @@ The theory level can be **OpenMMTheory**, **QMMMTheory** or even a **QMTheory**.
 .. code-block:: python
 
     #MolecularDynamics is alias for OpenMM_MD
-    def OpenMM_MD(fragment=None, theory=None, timestep=0.004, simulation_steps=None, simulation_time=None,
+    def OpenMM_MD(fragment=None, theory=None, timestep=0.001, simulation_steps=None, simulation_time=None,
                 traj_frequency=1000, temperature=300, integrator='LangevinMiddleIntegrator',
                 barostat=None, pressure=1, trajectory_file_option='DCD', trajfilename='trajectory',
                 coupling_frequency=1, charge=None, mult=None,
                 anderson_thermostat=False,
                 enforcePeriodicBox=True, dummyatomrestraint=False, center_on_atoms=None, solute_indices=None,
-                datafilename=None, dummy_MM=False, plumed_object=None, add_center_force=False,
-                center_force_atoms=None, centerforce_constant=1.0, barostat_frequency=25, specialbox=False):
+                datafilename=None, dummy_MM=False, plumed_object=None, add_centerforce=False,
+                centerforce_atoms=None, centerforce_constant=1.0, centerforce_distance=10.0, centerforce_center=None,
+                barostat_frequency=25):
 
 
 **OpenMM_MD** options:
@@ -59,9 +60,9 @@ The theory level can be **OpenMMTheory**, **QMMMTheory** or even a **QMTheory**.
      - The ASH Theory object.
    * - ``timestep``
      - float
-     - 0.004
-     - | The timestep . Default: 0.004 ps (suitable for LangevinMiddleIntegrator 
-       | dynamics with frozen X-H bonds)
+     - 0.001
+     - | The timestep . Default: 0.001 ps. A timestep of 0.004 ps is suitable for LangevinMiddleIntegrator 
+       | dynamics with frozen X-H bonds.
    * - ``simulation_steps``
      - integer
      - None
@@ -129,22 +130,22 @@ The theory level can be **OpenMMTheory**, **QMMMTheory** or even a **QMTheory**.
      - list
      - None
      - Expert options: solute_indices
-   * - ``add_center_force``
+   * - ``add_centerforce``
      - Boolean
      - False
      - Whether to add a spherical force that pushes atoms to the center.
-   * - ``center_force_atoms``
+   * - ``centerforce_atoms``
      - list
      - None
      - List of atom indices that the center force acts on.
    * - ``centerforce_constant``
      - float
-     - None
+     - 1.0
      - Value of the spherical center force in kcal/mol/Ang^2.
-   * - ``specialbox``
-     - Boolean
-     - False
-     - Expert option: Special box for QM/MM.
+   * - ``centerforce_distance``
+     - float
+     - 10.0
+     - Distance (in Å) beyond which the center force acts.
    * - ``plumed_object``
      - ASH-Plumed object
      - None
