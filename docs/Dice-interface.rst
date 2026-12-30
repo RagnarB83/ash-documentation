@@ -265,7 +265,7 @@ Examples
 
     #Now running Singlepoint job
     result = Singlepoint(fragment=fragment, theory=dicecalc)
-    print(f"Dice eps={eps}: Energy: {result.energy}”)
+    print(f"Dice eps={eps}: Energy: {result.energy}")
 
 **Example 2: Dice SHCI calculation with decreasing epsilon parameter**
 
@@ -288,4 +288,4 @@ Examples
 
         #Now running Singlepoint job for each epsilon
         result = Singlepoint(fragment=fragment, theory=dicecalc)
-        print(f"Dice eps={eps}: Energy: {result.energy}”)
+        print(f"Dice eps={eps}: Energy: {result.energy}")

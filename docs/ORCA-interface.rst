@@ -617,7 +617,7 @@ Example on how to get CCSD natural orbitals from an unrelaxed CCSD density:
 
 .. code-block:: python
 
-  newmofile, nat_occupations = ORCA_orbital_setup(orbitals_option="CCSD", fragment=frag, label="CCSD" 
+  newmofile, nat_occupations = ORCA_orbital_setup(orbitals_option="CCSD", fragment=frag, label="CCSD",
                 basis="def2-SVP", MDCI_density="unrelaxed", charge=0, mult=1)
   # Returns name of the MO-file (here called CCSD_orca.mdci.nat)
 
