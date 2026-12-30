@@ -321,7 +321,7 @@ Here we choose the ruthenium-phosphine complex: XXX.
 .. code-block:: python
 
     complex=Fragment(xyzfile='ru-phosphine-complex.xyz')
-    cc = ORCA_CC_CBS_Theory(elements=["Ru", "P", "H", "O", "N" ], cardinals = [2,3], basisfamily="def2", DLPNO=True, T0=False,
+    cc = ORCA_CC_CBS_Theory(elements=["Ru", "P", "H", "O", "N" ], cardinals = [2,3], basisfamily="def2", DLPNO=True,
                   pnosetting='NormalPNO', numcores=1)
     Singlepoint(theory=cc, fragment=complex)
 

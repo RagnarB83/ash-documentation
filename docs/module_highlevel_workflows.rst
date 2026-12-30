@@ -392,8 +392,8 @@ To be added: PNO-extrapolation options
 
 .. code-block:: python
 
-    def Reaction_Highlevel_Analysis(reaction=None, fraglist=None, stoichiometry=None, numcores=1, memory=7000, reactionlabel='Reactionlabel', 
-                                    nergy_unit='kcal/mol', extrapolation=True, highest_cardinal=6, plot=True 
+    def Reaction_Highlevel_Analysis(reaction=None, numcores=1, memory=7000,
+                                    extrapolation=True, highest_cardinal=6, plot=True,
                                     def2_family=True, cc_family=True, aug_cc_family=False, F12_family=True, DLPNO=False):
         """Function to perform high-level CCSD(T) calculations for a reaction with associated plots.
         Performs CCSD(T) with cc and def2 basis sets, CCSD(T)-F12 and CCSD(T)/CBS extrapolations

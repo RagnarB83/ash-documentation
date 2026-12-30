@@ -214,7 +214,7 @@ This can be done by adding max_epochs as a key-value pair in the hypersparameter
     print("Energy:", result.energy)
     print("Gradient:", result.gradient)
 
-    result = Optimizer(theory=theory, fragment=frag, Grad=True)
+    result = Optimizer(theory=theory, fragment=frag)
 
 
 **KREG-example**

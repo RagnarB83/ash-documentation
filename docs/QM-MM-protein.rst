@@ -435,7 +435,7 @@ For completeness, the inputfile for a QM/MM geometry optimization should look so
     Optimizer(theory=qmmmobject, fragment=frag, ActiveRegion=True, actatoms=actatomslist, maxiter=500, coordsystem='hdlc')
 
     #Write a PDB-file of the final coordinates.
-    write_pdbfile(frag, outputname="OptimizedFragment.pdb",openmmobject=openmmobject, charge=charge,mult=mult)
+    write_pdbfile(frag, outputname="OptimizedFragment.pdb",openmmobject=openmmobject)
 
 
 

@@ -101,7 +101,7 @@ Set pe=True and give path to potfile to use.
     psi4dir='/path/to/psi4_install/bin/psi4'
     Psi4calc = Psi4Theory(psi4settings=psi4settings, psi4method=psi4method, runmode='psithon',
                                 psi4dir=psi4dir, pe=False, label='psi4input',
-                                 psi4memory=3000, prinsetting=False)
+                                 psi4memory=3000, printsetting=False)
     #Psi4: Library-based interface
     Psi4calc = Psi4Theory(psi4settings=psi4settings, psi4method=psi4method, runmode='library',
                                 pe=False, label='psi4input', psi4memory=3000)

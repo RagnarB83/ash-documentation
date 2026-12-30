@@ -311,7 +311,7 @@ Here we specify the minimum and maximum coordinates of the box to be [0,0,0] and
 .. code-block:: python
 
     #Create a 50 Å cubic box of acetonitrile molecules corresponding to a density of 0.786 g/ml
-    packmol_solvate(inputfiles=["ACN.pdb"], density=0.786,
+    packmol_solvate(solvent_files=["ACN.pdb"], total_density=0.786,
         min_coordinates=[0,0,0], max_coordinates=[50,50,50])
 
     #NPT equilibration. Will give optimal box dimensions
